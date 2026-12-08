@@ -46,8 +46,16 @@ Der [GitHub-Actions-Workflow](.github/workflows/main.yml) erwartet dieselben Var
 
 ## Grenzen
 
-- Gleichnamige Dateien desselben Jahres aus verschiedenen Quellordnern werden nicht unterschieden.
-- Die Verzeichnisanalyse setzt einfache Dateinamen ohne Leerzeichen voraus.
+- Gleichnamige Dateien desselben Jahres aus verschiedenen Quellordnern führen vor dem ersten Upload zu einem Fehler. Die Quellnamen müssen vor dem nächsten Lauf eindeutig gemacht werden.
+- Die Verzeichnisanalyse erwartet das Unix-Langformat. Symbolische Links werden übersprungen; Leerzeichen in Dateinamen werden unterstützt.
 - Jede Datei wird vor dem Upload vollständig in den Arbeitsspeicher geladen.
 - Ein vorhandener Dateiname wird nicht auf geänderten Inhalt geprüft.
-- Upload-Fehler werden protokolliert; eine Wiederholungslogik und automatisierte Tests fehlen.
+- Fehler bei Existenzprüfung und Upload brechen den Lauf ab. Eine automatische Wiederholungslogik fehlt.
+
+## Tests
+
+Die Tests verwenden simulierte SFTP- und Graph-Antworten. Sie melden sich nicht an und übertragen keine Dateien:
+
+```bash
+Rscript tests/test_transfer.R
+```
